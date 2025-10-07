@@ -1,0 +1,47 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}
+<title>Blog</title>
+{% endblock title %}
+{% block content %}
+
+
+
+      
+    <!-- testimonial section start -->
+    <div class="testimonial_section">
+      <div class="container">
+        <div id="main_slider" class="carousel slide" data-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <h1 class="testimonial_taital">Testimonial</h1>
+              <div class="image_3"><img src='{% static "images/img-3.png" %}'></div>
+              <h4 class="client_text">tempor incididunt</h4>
+              <p class="dummy_text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip </p>
+            </div>
+            <div class="carousel-item">
+              <h1 class="testimonial_taital">Testimonial</h1>
+              <div class="image_3"><img src='{% static "images/img-3.png" %}'></div>
+              <h4 class="client_text">tempor incididunt</h4>
+              <p class="dummy_text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip </p>
+            </div>
+            <div class="carousel-item">
+              <h1 class="testimonial_taital">Testimonial</h1>
+              <div class="image_3"><img src='{% static "images/img-3.png" %}'></div>
+              <h4 class="client_text">tempor incididunt</h4>
+              <p class="dummy_text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip </p>
+            </div>
+          </div>
+          <a class="carousel-control-prev" href="#main_slider" role="button" data-slide="prev">
+            <i class="fa fa-angle-left"></i>
+          </a>
+          <a class="carousel-control-next" href="#main_slider" role="button" data-slide="next">
+            <i class="fa fa-angle-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  
+    <!-- testimonial section end -->
+    
+{% endblock content %}
