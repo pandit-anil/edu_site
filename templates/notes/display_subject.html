@@ -1,0 +1,36 @@
+{% extends "master.html" %}
+{% load static %} 
+{% block title %}
+<title>About</title>
+{% endblock title %}
+{% block content %}
+
+
+<div class="contact_section layout_padding">
+      </div>
+      </div>
+   <!-- services section start -->
+    <div class="services_section layout_padding">
+      <div class="container">
+        <h1 class="sevices_taital">{{topic.title}}</h1>
+        <p class="ipsum_text">{{topic.description}}</p>
+        <div class="banner_section_2">
+            <div class="row">
+              {% for note in notes %}
+              <div class="col-lg-4 col-sm-12">
+                <div class="box_main">
+                  <div class="internet_icon"><img src={{note.image.url}} alt="{{ note.title }}" style="height: 200px; width: 100%; border-radius: 8px !important;"></div>
+                  <a href='{% url "noteview" note.id %}'> <h4 class="broadband_text">{{note.title}}</h4>
+                  <p class="many_text">{{note.description}}</p></a>
+                </div>
+                <div class="read_bt_1"><a href='{% url "noteview" note.id %}'>Read More</a></div>
+              </div>
+              {% empty %}
+              <p> Notes Not found</p>
+          {% endfor %}
+            </div>
+          </div> 
+      </div>
+    </div>
+    
+{% endblock content %}
