@@ -1,0 +1,44 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}
+<title>Mcqs Topic</title>
+{% endblock title %}
+{% block content %}
+
+<div class="layout_padding">
+<div class="tbody">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      {% for topic in topics %}
+        <div class="col-md-4 col-sm-6 mb-4">
+          <div class="card topic-card h-100">
+            <div class="card-body">
+              <h5 class="card-title text-center">{{ topic.name }}</h5>
+              {% if topic.description %}
+                <p class="card-text text-center">{{ topic.description|truncatechars:20 }}</p>
+              {% endif %}
+
+              {% if topic.examparts.exists %}
+              <ul class="part-list">
+                {% for part in topic.examparts.all %}
+                  <li>
+                    <span>{{ part.name }}</span>
+                    <a href="{% url 'oldmcqpart' part.id %}" class="btn btn-custom">Start Quiz</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p class="no-parts text-center mb-0">No parts available for this topic yet.</p>
+            {% endif %}
+
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <h2 class="text-center">No topics available.</h2>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+</div>
+{% endblock content %}

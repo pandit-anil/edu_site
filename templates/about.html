@@ -5,21 +5,22 @@
 {% endblock title %}
 {% block content %}
 
-
+     <div class="layout_padding">
     <!-- about section start -->
-    <div class="about_section layout_padding">
+    <div class="about_section ">
       <div class="container">
         <div class="row">
           <div class="col-md-6">
-            <div class="image_1"><img src='{% static "images/img-2.png" %}'></div>
+            <div class="image_1"><img src={{system_setting.logo.url}}></div>
           </div>
           <div class="col-md-6">
             <h1 class="live_text">about educations</h1>
-            <p class="lorem_text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniamLorem ipsum dolor sit amet, consectetur adipiscing veniam</p>
+            <p class="lorem_text">{{system_setting.description}}</p>
             <div class="read_bt1"><a href="#">Read More</a></div>
           </div>
         </div>
       </div>
+    </div>
     </div>
     <!-- about section end -->
     

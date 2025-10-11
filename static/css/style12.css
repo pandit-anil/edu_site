@@ -254,7 +254,8 @@ button {
     color: #000;
     font-size: 18px;
     text-transform: uppercase;
-    color: #fff;
+    
+    color: #ffffff;
 }
 .navbar-nav { align-items: center; }
 .btn:not(:disabled):not(.disabled) {
@@ -834,7 +835,7 @@ button {
     float: left;
     font-size: 16px;
     color: #ffffff;
-    padding-top: 20px;
+    padding-top: 10px;
 }
 .call_text a{
     color: #ffffff;
@@ -882,7 +883,7 @@ button {
     float: left;
     background-color: #011e41;
     height: auto;
-    padding-bottom: 90px;
+    padding-bottom: 40px;
 }
 .footer_text{
     width: 100%;
@@ -951,4 +952,40 @@ button {
 }
 .copyright_text a:hover{
     color: #33c52e;
+}
+
+
+
+/* login and register form  */
+
+.form-control.mail_text {
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 15px;
+  color: #333;
+}
+
+.form-control.mail_text:focus {
+  border-color: #33c52e;
+  box-shadow: 0 0 5px rgba(51,197,46,0.5);
+}
+
+label {
+  color: #00295a;
+  font-weight: 500;
+}
+
+.btn:hover {
+  background-color: #00295a !important;
+  color: #fff !important;
+}
+
+
+.quiz-container {
+  max-width: 900px;
+  margin: 40px auto;
+  
+  padding: 30px 40px;
+  border-radius: 20px;
 }

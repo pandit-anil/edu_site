@@ -1,33 +1,33 @@
 {% extends "master.html" %}
 {% load static %}
 {% block title %}
-<title>Education</title>
+<title>Categories</title>
 {% endblock title %}
 {% block content %}
 
-<div class="contact_section layout_padding">
+<div class="contact_section ">
       </div>
       </div>
    <!-- services section start -->
-    <div class="services_section layout_padding">
+    <div class="services_section ">
       <div class="container">
         <h1 class="sevices_taital">Notes</h1>
-        <p class="ipsum_text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam</p>
+        <!--<p class="ipsum_text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
+        Ut enim ad minim veniam</p> -->
         <div class="banner_section_2">
             <div class="row">
               {% for topic in note_topic %}
               <div class="col-lg-4 col-sm-12">
                 <div class="box_main">
                   <div class="internet_icon"><img src={{topic.image.url}} alt="{{ topic.title }}"  style="height: 200px; width: 100%; border-radius: 8px !important;"></div>
-                  <h4 class="broadband_text">{{topic.title}}</h4>
-                  <p class="many_text">{{topic.description}}</p>
+                  <h4 class="broadband_text">{{topic.title|truncatechars:22}}</h4>
+                  <p class="many_text">{{topic.description|truncatechars:50}}</p>
                 </div>
                 <div class="read_bt_1"><a href="{% url "subject" topic.id %}">Read More</a></div>
               </div>
               {% empty %}
-              <p> Notes Not found</p>
+              <h2> Notes Not found</h2>
           {% endfor %}
-            </div>
           </div> 
       </div>
     </div>

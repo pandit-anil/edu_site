@@ -1,0 +1,313 @@
+/* =======================
+   GENERAL BODY STYLES
+======================= */
+body, .tbody, .xbody {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.tbody {
+    background: linear-gradient(135deg, #e3f2fd, #4ba1e7);
+    min-height: 100vh;
+    border-radius: 20px;
+}
+
+.xbody {
+    background: linear-gradient(135deg, #c9e0f0, #c3ddf3);
+    min-height: 100vh;
+    border-radius: 20px;
+}
+
+/* =======================
+   HEADINGS
+======================= */
+h2 {
+    color: #0d47a1;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* =======================
+   TOPIC CARDS
+======================= */
+.topic-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(13, 71, 161, 0.2);
+}
+
+.topic-card .card-body {
+    padding: 1.8rem;
+}
+
+.topic-card .card-title {
+    color: #0d47a1;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.topic-card .card-text {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+/* =======================
+   PART LIST
+======================= */
+.part-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 1rem;
+}
+
+.part-list li {
+    background: #f1f7fe;
+    border-radius: 10px;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease-in-out;
+}
+
+.part-list li:hover {
+    background: #e3f2fd;
+    transform: scale(1.02);
+}
+
+/* =======================
+   BUTTONS
+======================= */
+.btn-custom {
+    background: linear-gradient(90deg, #1976d2, #2196f3);
+    border: none;
+    color: #fff;
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-custom:hover {
+    background: linear-gradient(90deg, #0d47a1, #1565c0);
+    transform: scale(1.05);
+}
+
+/* =======================
+   QUIZ CONTAINER
+======================= */
+.quiz-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.quiz-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.quiz-header h2 {
+    font-weight: 700;
+    color: #0d6efd;
+    font-size: 2rem;
+}
+
+/* =======================
+   QUESTION CARD
+======================= */
+.question-card {
+    margin-bottom: 25px;
+    border: none;
+    border-radius: 15px;
+    background-color: #ffffff;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.question-card h5 {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #1a202c;
+    font-size: 1.1rem;
+}
+
+/* =======================
+   MCQ OPTIONS
+======================= */
+.option {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: #ffffff;
+}
+
+.option:hover {
+    background-color: #5e9bf7;
+    border-color: #0d6efd;
+}
+
+.option input[type="radio"] {
+    display: none;
+}
+
+.option input[type="radio"]:checked + span {
+    font-weight: 600;
+    color: #0d6efd;
+    
+}
+
+/* =======================
+   SUBMIT BUTTON
+======================= */
+.btn-submit {
+    background-color: #0d6efd;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 30px;
+    font-size: 18px;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #0056d2;
+    color: #fff;
+}
+
+/* =======================
+   MCQ RESULT
+======================= */
+.result-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.result-header h2 {
+    font-weight: 700;
+    color: #0d6efd;
+}
+
+.result-header p {
+    font-size: 18px;
+    color: #333;
+}
+
+.question-card.correct {
+    border-left-color: #198754;
+    background-color: #e9fbe9;
+}
+
+.question-card.wrong {
+    border-left-color: #dc3545;
+    background-color: #fdeaea;
+}
+
+.text-success {
+    font-weight: 500;
+}
+
+.text-danger {
+    font-weight: 500;
+}
+
+.btn-try-again {
+    background-color: #0d6efd;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 30px;
+    font-size: 18px;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.btn-try-again:hover {
+    background-color: #0056d2;
+    color: #fff;
+}
+
+/* =======================
+   RESPONSIVE ADJUSTMENTS
+======================= */
+@media (max-width: 768px) {
+    .quiz-container {
+        padding: 25px;
+        margin: 20px;
+    }
+
+    .quiz-header h2 {
+        font-size: 1.6rem;
+    }
+
+    .question-card {
+        padding: 15px;
+    }
+
+    .option {
+        font-size: 0.95rem;
+        padding: 10px 12px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        font-size: 16px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .quiz-container {
+        padding: 20px 15px;
+        margin: 10px;
+    }
+
+    .quiz-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .question-card h5 {
+        font-size: 1rem;
+    }
+
+    .option {
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+
+    .btn-submit {
+        font-size: 15px;
+        padding: 10px 0;
+        width: 100%;
+    }
+}

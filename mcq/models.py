@@ -1,6 +1,8 @@
 from django.db import models
+from django.conf import settings
 
 
+#Chapter wise questions
 
 class Topic(models.Model):
     name = models.CharField(max_length=200, unique=True)
@@ -31,8 +33,9 @@ class MCQ(models.Model):
        ('D', 'Option D'),
    ])
    explanation = models.TextField(blank=True, null=True)
-   created_by = models.ForeignKey('auth.User', on_delete=models.SET_NULL, null=True)
+   created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True)
    is_approved = models.BooleanField(default=False) 
 
    def __str__(self):
        return f"{self.part.name}: {self.question}"
+   

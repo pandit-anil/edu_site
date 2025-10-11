@@ -1,0 +1,62 @@
+{% extends "master.html" %}
+{% load static %}
+{% block title %}
+<title>Mcqs Parts</title>
+{% endblock title %}
+{% block content %}
+
+<div class="quiz-container">
+
+  <div class="xbody">
+
+    <!-- Quiz Header -->
+    <div class="quiz-header">
+      <h2>{{ part.name }} Quiz</h2>
+      <div class="text-center mt-2">
+        <h5>⏱ Time: <span id="timer">00:00</span></h5>
+      </div>
+    </div>
+
+    <!-- Quiz Form -->
+    <form method="post" action="{% url 'quizview' part.id %}">
+      {% csrf_token %}
+      <input type="hidden" name="time_taken" id="time_taken">
+
+      <!-- Questions Loop -->
+      {% for q in questions %}
+        <div class="question-card">
+          <h5>{{ forloop.counter }}. {{ q.question }}</h5>
+
+          <!-- Options -->
+          <label class="option">
+            <input type="radio" name="{{ q.id }}" value="A">
+            <span>A. {{ q.option_a }}</span>
+          </label>
+
+          <label class="option">
+            <input type="radio" name="{{ q.id }}" value="B">
+            <span>B. {{ q.option_b }}</span>
+          </label>
+
+          <label class="option">
+            <input type="radio" name="{{ q.id }}" value="C">
+            <span>C. {{ q.option_c }}</span>
+          </label>
+
+          <label class="option">
+            <input type="radio" name="{{ q.id }}" value="D">
+            <span>D. {{ q.option_d }}</span>
+          </label>
+        </div>
+      {% endfor %}
+
+      <!-- Submit Button -->
+      <div class="text-center mt-4">
+        <button type="submit" class="btn-submit">Submit Answers</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+{% endblock content %}

@@ -1,7 +1,7 @@
 from django.contrib import admin
 from .models import *
 
-class MCQInline(admin.TabularInline):
+class MCQInline(admin.StackedInline):  # Changed from TabularInline to StackedInline
     model = MCQ
     extra = 1
 

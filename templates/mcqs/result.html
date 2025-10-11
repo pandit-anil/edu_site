@@ -1,0 +1,39 @@
+
+ {% extends "master.html" %}
+ {% load static %}
+ {% block title %}
+<title>Result</title>
+{% endblock title %}
+ {% block content %}
+ 
+  <div class="result-container">
+    <div class="tbody">
+    <div class="result-header">
+      <h2>{{ topic.name }} Quiz Result</h2>
+      <h6>Your Score: <strong>{{ score }}/{{ total }}</strong> ({{ percentage }}%)</6>
+      <h6>⏱Time Taken: <strong>{{ formatted_time }}</strong></h6>
+    </div>
+
+    {% for res in results %}
+      <div class="question-card {% if res.status == 'correct' %}correct{% else %}wrong{% endif %}">
+        <h5>{{ forloop.counter }}. {{ res.question }}</h5>
+
+        {% if res.status == 'correct' %}
+          <p class="text-success">✅ Correct! (Answer: {{ res.correct }})</p>
+        {% else %}
+          <p class="text-danger">❌ Wrong! You selected <strong>{{ res.selected }}</strong>.</p>
+          <p class="text-success">✅ Correct Answer: {{ res.correct}}</p>
+          {% if res.explanation %}
+            <p><em>💡 Explanation:</em> {{ res.explanation }}</p>
+          {% endif %}
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <div class="text-center mt-4">
+     <a href='{% url "mcqpart" topic.id %}' class="btn-try-again">Try Again</a>
+    </div>
+  </div>
+</div>
+
+ {% endblock content %}

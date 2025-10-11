@@ -1,0 +1,80 @@
+{% extends 'master.html' %}
+{% load static %}
+{% block title %}
+<title>Register</title>
+{% endblock title %}
+{% block content %}
+
+<div class="contact_section ">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="box_main" style="background-color:#ffffff; color:#00295a; border-radius:15px; box-shadow:0 0 15px rgba(0,0,0,0.1); padding:40px; margin-top:80px;">
+
+          <h2 class="text-center" style="color:#0fdb1c; font-weight:bold;">Create an Account</h2>
+
+        {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} text-center" role="alert">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+
+        <form method="POST" action="">
+  {% csrf_token %}
+
+  <div class="form-group">
+    <label for="username">Name</label>
+    <input type="text" name="name" id="username" class="form-control mail_text {% if errors.name %}border border-danger{% endif %}" placeholder="Name" value="{{ form_data.name|default:'' }}" required>
+    {% if errors.name %}
+      <small class="text-danger">{{ errors.name }}</small>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" class="form-control mail_text {% if errors.email %}border border-danger{% endif %}" placeholder="Enter your email" value="{{ form_data.email|default:'' }}" required>
+    {% if errors.email %}
+      <small class="text-danger">{{ errors.email }}</small>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    <label for="phone">Phone Number</label>
+    <input type="text" name="phone" id="phone" class="form-control mail_text {% if errors.phone %}border border-danger{% endif %}" placeholder="Enter your phone number" value="{{ form_data.phone|default:'' }}" required>
+    {% if errors.phone %}
+      <small class="text-danger">{{ errors.phone }}</small>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    <label for="password1">Password</label>
+    <input type="password" name="password" id="password1" class="form-control mail_text {% if errors.password %}border border-danger{% endif %}" placeholder="Create a password" required>
+    {% if errors.password %}
+      <small class="text-danger">{{ errors.password }}</small>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    <label for="password2">Confirm Password</label>
+    <input type="password" name="con_password" id="password2" class="form-control mail_text {% if errors.con_password %}border border-danger{% endif %}" placeholder="Confirm your password" required>
+    {% if errors.con_password %}
+      <small class="text-danger">{{ errors.con_password }}</small>
+    {% endif %}
+  </div>
+
+  <div class="send_bt text-center">
+    <button type="submit" class="btn" style="width:60%; background-color:#33c52e; color:#fff; border-radius:30px;">Register</button>
+  </div>
+<div class="text-center" style="margin-top:20px;"> <p style="color:#333;">Already have an account? <a href="{% url "userlogin" %}" style="color:#0fdb1c;">Login here</a></p> </div>
+</form>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
